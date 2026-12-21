@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { ExecutionHostEndpoint } from '@/entities/execution-host'
 import {
+  branchNameFromDraft,
   REPOSITORY_WORK_ADDRESS_CHOICE_ID,
   resolveWorkAddressSlot,
   workAddressForNewSession,
@@ -378,6 +379,20 @@ describe('the branch field (MAR-2694)', () => {
         ? blank.address.branchName
         : 'not repository mode',
     ).toBeNull()
+  })
+
+  /**
+   * The rule the slot above applies, on its own: emptiness by trimming, the
+   * value never trimmed.
+   *
+   * Mutation: return `draft.trim()` and the padded row goes red; drop the
+   * trim from the emptiness test and the whitespace row does.
+   */
+  it('names a branch from a draft that holds something, verbatim', () => {
+    expect(branchNameFromDraft('agent/mar-2694')).toBe('agent/mar-2694')
+    expect(branchNameFromDraft(' agent/mar-2694 ')).toBe(' agent/mar-2694 ')
+    expect(branchNameFromDraft('')).toBeNull()
+    expect(branchNameFromDraft(' \t\n ')).toBeNull()
   })
 
   it('is the same value the send carries, not a second derivation', () => {
