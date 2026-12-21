@@ -113,10 +113,12 @@ After every finished task, agents must run these commands in this repo:
 - `npm run test:scripts`
 - `npm run canaries`
 
-`npm run chaperone` runs the Chaperone version the repo pins in
-`scripts/chaperone.mjs` (downloaded once, checksum-verified); a global
-`chaperone` on your PATH is ignored, because another version answers
-differently and CI runs the pinned one (MAR-3609).
+`npm run chaperone` runs `./node_modules/.bin/chaperone`, the `chaperone-cli`
+devDependency the lockfile pins (MAR-6024; it replaced the downloading wrapper
+of MAR-3609). It runs by that path, never a bare `chaperone`: a global one on
+your PATH, often an old binary, is another version that answers differently,
+and CI runs the locked one. Without `npm install` the path fails instead of
+falling back to it. To upgrade, `npm i -D chaperone-cli@latest`.
 
 Changed or added a check (a Chaperone rule or preset, an ESLint rule, a guard
 in `scripts/guards`)? Give it a canary, a fixture under `canaries/` that breaks
