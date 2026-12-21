@@ -57,12 +57,12 @@ jobs:
       - name: Run performance counter budgets
         run: npm run test:perf
 
-      # The repo pins Chaperone in scripts/chaperone.mjs (MAR-3609): it
-      # downloads that release once, checks it against the release's
-      # SHA256SUMS.txt, and runs it. CI, `npm run chaperone` and
-      # `npm run agent:pre-push` all go through it, so they agree.
+      # Chaperone is the chaperone-cli devDependency, pinned by the lockfile
+      # and installed by `npm ci` above (MAR-6024). CI, `npm run chaperone`
+      # and `npm run agent:pre-push` all run ./node_modules/.bin/chaperone,
+      # so they agree.
       - name: Run chaperone
-        run: node scripts/chaperone.mjs check --fix
+        run: npm run chaperone -- check --fix
 
       - name: Run typecheck
         run: npm run typecheck

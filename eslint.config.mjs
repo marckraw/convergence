@@ -32,8 +32,8 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     /**
-     * The root `scripts/` are Node programs (the Chaperone wrapper, the
-     * canaries, the guards, MAR-3609): linted like everything else, with
+     * The root `scripts/` are Node programs (the canaries and the guards,
+     * MAR-3612, MAR-3613): linted like everything else, with
      * Node's globals rather than an ignore like `tools/` has.
      */
     files: ['scripts/**/*.mjs'],

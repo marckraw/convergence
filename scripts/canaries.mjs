@@ -5,8 +5,9 @@
 // bookkeeping, and why canaries exist: canaries.pure.mjs. Not the Electron lane
 // canary (`npm run test:electron`), which is a test of the app, not of a check.
 //
-//   canaries/chaperone/  a small project tree: the pinned Chaperone
-//                        (scripts/chaperone.mjs) runs on it with the repo's
+//   canaries/chaperone/  a small project tree: the repo's Chaperone
+//                        (./node_modules/.bin/chaperone, the chaperone-cli
+//                        the lockfile pins) runs on it with the repo's
 //                        .chaperone.json and the presets it extends
 //   canaries/eslint/     linted with the repo's eslint.config.mjs
 //   canaries/guards/<n>/ a tree for one command check, with canary.json: its
@@ -143,8 +144,7 @@ const sections = []
   writeFileSync(configFile, JSON.stringify(canaryConfig))
 
   const dir = join(canaries, 'chaperone')
-  const report = run('node', [
-    join(root, 'scripts/chaperone.mjs'),
+  const report = run(join(root, 'node_modules/.bin/chaperone'), [
     'check',
     '--cwd',
     dir,

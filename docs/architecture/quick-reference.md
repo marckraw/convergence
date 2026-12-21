@@ -344,7 +344,8 @@ After every finished task, the expected verification flow is:
 - `npm install`
 - `npm run test:pure`
 - `npm run test:unit`
-- `npm run chaperone -- check --fix` (the version `scripts/chaperone.mjs`
-  pins, never a global `chaperone`)
+- `npm run chaperone -- check --fix` (the `chaperone-cli` devDependency the
+  lockfile pins, run as `./node_modules/.bin/chaperone`, never a global
+  `chaperone`)
 
 Phase 0 must bootstrap the repo until these commands are real and useful.

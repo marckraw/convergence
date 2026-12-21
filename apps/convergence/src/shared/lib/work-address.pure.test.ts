@@ -8,6 +8,7 @@ import {
   describeRemoteProjectPlace,
   describeStatedBranch,
   describeWorkAddress,
+  namesAConcreteWorkPlace,
   parseSessionWorkAddress,
   serializeSessionWorkAddress,
   statedWorkPlace,
@@ -213,6 +214,49 @@ describe('decodeSessionWorkAddress', () => {
     expect(decoded.status === 'malformed' ? decoded.reason : '').toContain(
       'repository',
     )
+  })
+})
+
+describe('namesAConcreteWorkPlace', () => {
+  /**
+   * The concreteness rule on its own, the one the decoder above applies: every
+   * identifying field and the label must state something, read by trimming and
+   * never rewritten.
+   *
+   * Mutation: compare a field to `''` instead of trimming it and the blank
+   * rows go red; let `unknown` name a place and its row does.
+   */
+  it('names a place only when its fields and its label say something', () => {
+    expect(namesAConcreteWorkPlace(PROJECT_ADDRESS)).toBe(true)
+    expect(namesAConcreteWorkPlace(REPOSITORY_ADDRESS)).toBe(true)
+    expect(
+      namesAConcreteWorkPlace({
+        mode: 'repository',
+        repository: ' https://github.com/marckraw/new-blok.git ',
+        branchName: null,
+        label: ' marckraw/new-blok ',
+      }),
+    ).toBe(true)
+
+    expect(
+      namesAConcreteWorkPlace({
+        mode: 'repository',
+        repository: 'https://github.com/marckraw/new-blok.git',
+        branchName: null,
+        label: ' \t ',
+      }),
+    ).toBe(false)
+    expect(
+      namesAConcreteWorkPlace({
+        mode: 'project',
+        projectId: 'new-blok',
+        workingDirectory: '  ',
+        label: 'Project new-blok',
+      }),
+    ).toBe(false)
+    expect(namesAConcreteWorkPlace(UNKNOWN_WORK_ADDRESS)).toBe(false)
+    expect(namesAConcreteWorkPlace(null)).toBe(false)
+    expect(namesAConcreteWorkPlace(undefined)).toBe(false)
   })
 })
 
